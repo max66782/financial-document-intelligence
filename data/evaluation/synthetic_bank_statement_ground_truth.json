@@ -1,0 +1,428 @@
+[
+    {
+        "file_name": "synthetic_bank_statement_001.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "HDFC BANK",
+            "account_holder": "Aarav Sharma",
+            "account_number_masked": "XXXX XXXX 1001",
+            "statement_start_date": "2026-01-01",
+            "statement_end_date": "2026-01-31",
+            "opening_balance": "56000",
+            "closing_balance": "76600",
+            "transactions": [
+                {
+                    "transaction_date": "2026-01-04",
+                    "description": "Restaurant Payment",
+                    "debit": "1200",
+                    "credit": null,
+                    "balance": "54800"
+                },
+                {
+                    "transaction_date": "2026-01-07",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "79800"
+                },
+                {
+                    "transaction_date": "2026-01-10",
+                    "description": "Online Shopping",
+                    "debit": "3200",
+                    "credit": null,
+                    "balance": "76600"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_002.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "ICICI BANK",
+            "account_holder": "Priya Verma",
+            "account_number_masked": "XXXX XXXX 1002",
+            "statement_start_date": "2026-02-01",
+            "statement_end_date": "2026-02-28",
+            "opening_balance": "60000",
+            "closing_balance": "52700",
+            "transactions": [
+                {
+                    "transaction_date": "2026-02-04",
+                    "description": "Restaurant Payment",
+                    "debit": "1200",
+                    "credit": null,
+                    "balance": "58800"
+                },
+                {
+                    "transaction_date": "2026-02-07",
+                    "description": "Insurance Premium",
+                    "debit": "2200",
+                    "credit": null,
+                    "balance": "56600"
+                },
+                {
+                    "transaction_date": "2026-02-10",
+                    "description": "Mobile Bill",
+                    "debit": "700",
+                    "credit": null,
+                    "balance": "55900"
+                },
+                {
+                    "transaction_date": "2026-02-13",
+                    "description": "Online Shopping",
+                    "debit": "3200",
+                    "credit": null,
+                    "balance": "52700"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_003.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "STATE BANK OF INDIA",
+            "account_holder": "Rahul Mehta",
+            "account_number_masked": "XXXX XXXX 1003",
+            "statement_start_date": "2026-03-01",
+            "statement_end_date": "2026-03-31",
+            "opening_balance": "66000",
+            "closing_balance": "57600",
+            "transactions": [
+                {
+                    "transaction_date": "2026-03-04",
+                    "description": "Insurance Premium",
+                    "debit": "2200",
+                    "credit": null,
+                    "balance": "63800"
+                },
+                {
+                    "transaction_date": "2026-03-07",
+                    "description": "Online Shopping",
+                    "debit": "3200",
+                    "credit": null,
+                    "balance": "60600"
+                },
+                {
+                    "transaction_date": "2026-03-10",
+                    "description": "Restaurant Payment",
+                    "debit": "1200",
+                    "credit": null,
+                    "balance": "59400"
+                },
+                {
+                    "transaction_date": "2026-03-13",
+                    "description": "Electricity Bill",
+                    "debit": "1800",
+                    "credit": null,
+                    "balance": "57600"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_004.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "review_required",
+        "ground_truth": {
+            "bank_name": "AXIS BANK",
+            "account_holder": "Ananya Singh",
+            "account_number_masked": "XXXX XXXX 1004",
+            "statement_start_date": "2026-04-01",
+            "statement_end_date": "2026-04-30",
+            "opening_balance": "71000",
+            "closing_balance": "95500.00",
+            "transactions": [
+                {
+                    "transaction_date": "2026-04-04",
+                    "description": "Electricity Bill",
+                    "debit": "1800",
+                    "credit": null,
+                    "balance": "69200"
+                },
+                {
+                    "transaction_date": "2026-04-07",
+                    "description": "Grocery Shopping",
+                    "debit": "2500",
+                    "credit": null,
+                    "balance": "66700"
+                },
+                {
+                    "transaction_date": "2026-04-10",
+                    "description": "Freelance Payment",
+                    "debit": null,
+                    "credit": "5000",
+                    "balance": "71700"
+                },
+                {
+                    "transaction_date": "2026-04-13",
+                    "description": "Insurance Premium",
+                    "debit": "2200",
+                    "credit": null,
+                    "balance": "69500"
+                },
+                {
+                    "transaction_date": "2026-04-16",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "94500"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_005.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "KOTAK MAHINDRA BANK",
+            "account_holder": "Rohan Gupta",
+            "account_number_masked": "XXXX XXXX 1005",
+            "statement_start_date": "2026-05-01",
+            "statement_end_date": "2026-05-31",
+            "opening_balance": "85000",
+            "closing_balance": "105700",
+            "transactions": [
+                {
+                    "transaction_date": "2026-05-04",
+                    "description": "Grocery Shopping",
+                    "debit": "2500",
+                    "credit": null,
+                    "balance": "82500"
+                },
+                {
+                    "transaction_date": "2026-05-07",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "107500"
+                },
+                {
+                    "transaction_date": "2026-05-10",
+                    "description": "Electricity Bill",
+                    "debit": "1800",
+                    "credit": null,
+                    "balance": "105700"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_006.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "HDFC BANK",
+            "account_holder": "Neha Kapoor",
+            "account_number_masked": "XXXX XXXX 1006",
+            "statement_start_date": "2026-06-01",
+            "statement_end_date": "2026-06-30",
+            "opening_balance": "87000",
+            "closing_balance": "105600",
+            "transactions": [
+                {
+                    "transaction_date": "2026-06-04",
+                    "description": "Insurance Premium",
+                    "debit": "2200",
+                    "credit": null,
+                    "balance": "84800"
+                },
+                {
+                    "transaction_date": "2026-06-07",
+                    "description": "Rent Payment",
+                    "debit": "8000",
+                    "credit": null,
+                    "balance": "76800"
+                },
+                {
+                    "transaction_date": "2026-06-10",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "101800"
+                },
+                {
+                    "transaction_date": "2026-06-13",
+                    "description": "Restaurant Payment",
+                    "debit": "1200",
+                    "credit": null,
+                    "balance": "100600"
+                },
+                {
+                    "transaction_date": "2026-06-16",
+                    "description": "Freelance Payment",
+                    "debit": null,
+                    "credit": "5000",
+                    "balance": "105600"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_007.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "ICICI BANK",
+            "account_holder": "Vikram Patel",
+            "account_number_masked": "XXXX XXXX 1007",
+            "statement_start_date": "2026-07-01",
+            "statement_end_date": "2026-07-31",
+            "opening_balance": "74000",
+            "closing_balance": "85300",
+            "transactions": [
+                {
+                    "transaction_date": "2026-07-04",
+                    "description": "Online Shopping",
+                    "debit": "3200",
+                    "credit": null,
+                    "balance": "70800"
+                },
+                {
+                    "transaction_date": "2026-07-07",
+                    "description": "Rent Payment",
+                    "debit": "8000",
+                    "credit": null,
+                    "balance": "62800"
+                },
+                {
+                    "transaction_date": "2026-07-10",
+                    "description": "Grocery Shopping",
+                    "debit": "2500",
+                    "credit": null,
+                    "balance": "60300"
+                },
+                {
+                    "transaction_date": "2026-07-13",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "85300"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_008.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "review_required",
+        "ground_truth": {
+            "bank_name": "STATE BANK OF INDIA",
+            "account_holder": "Ishita Rao",
+            "account_number_masked": "XXXX XXXX 1008",
+            "statement_start_date": "2026-08-01",
+            "statement_end_date": "2026-08-31",
+            "opening_balance": "33000",
+            "closing_balance": "49800.00",
+            "transactions": [
+                {
+                    "transaction_date": "2026-08-04",
+                    "description": "Restaurant Payment",
+                    "debit": "1200",
+                    "credit": null,
+                    "balance": "31800"
+                },
+                {
+                    "transaction_date": "2026-08-07",
+                    "description": "Salary Credit",
+                    "debit": null,
+                    "credit": "25000",
+                    "balance": "56800"
+                },
+                {
+                    "transaction_date": "2026-08-10",
+                    "description": "Rent Payment",
+                    "debit": "8000",
+                    "credit": null,
+                    "balance": "48800"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_009.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "AXIS BANK",
+            "account_holder": "Karan Malhotra",
+            "account_number_masked": "XXXX XXXX 1009",
+            "statement_start_date": "2026-09-01",
+            "statement_end_date": "2026-09-30",
+            "opening_balance": "81000",
+            "closing_balance": "68700",
+            "transactions": [
+                {
+                    "transaction_date": "2026-09-04",
+                    "description": "Grocery Shopping",
+                    "debit": "2500",
+                    "credit": null,
+                    "balance": "78500"
+                },
+                {
+                    "transaction_date": "2026-09-07",
+                    "description": "Electricity Bill",
+                    "debit": "1800",
+                    "credit": null,
+                    "balance": "76700"
+                },
+                {
+                    "transaction_date": "2026-09-10",
+                    "description": "Rent Payment",
+                    "debit": "8000",
+                    "credit": null,
+                    "balance": "68700"
+                }
+            ]
+        }
+    },
+    {
+        "file_name": "synthetic_bank_statement_010.pdf",
+        "document_type": "bank_statement",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "bank_name": "KOTAK MAHINDRA BANK",
+            "account_holder": "Meera Nair",
+            "account_number_masked": "XXXX XXXX 1010",
+            "statement_start_date": "2026-10-01",
+            "statement_end_date": "2026-10-31",
+            "opening_balance": "53000",
+            "closing_balance": "50100",
+            "transactions": [
+                {
+                    "transaction_date": "2026-10-04",
+                    "description": "Freelance Payment",
+                    "debit": null,
+                    "credit": "5000",
+                    "balance": "58000"
+                },
+                {
+                    "transaction_date": "2026-10-07",
+                    "description": "Insurance Premium",
+                    "debit": "2200",
+                    "credit": null,
+                    "balance": "55800"
+                },
+                {
+                    "transaction_date": "2026-10-10",
+                    "description": "Online Shopping",
+                    "debit": "3200",
+                    "credit": null,
+                    "balance": "52600"
+                },
+                {
+                    "transaction_date": "2026-10-13",
+                    "description": "Grocery Shopping",
+                    "debit": "2500",
+                    "credit": null,
+                    "balance": "50100"
+                }
+            ]
+        }
+    }
+]

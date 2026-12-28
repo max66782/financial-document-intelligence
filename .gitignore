@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Local document data
+data/raw/*
+data/processed/*
+
+# Real-world evaluation documents (may contain sensitive information)
+data/evaluation/real_world/
+
+# Preserve empty directories
+!data/raw/.gitkeep
+!data/processed/.gitkeep

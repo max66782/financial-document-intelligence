@@ -1,0 +1,162 @@
+[
+    {
+        "file_name": "synthetic_invoice_001.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-001",
+            "invoice_date": "2026-11-24",
+            "due_date": "2026-12-09",
+            "vendor_name": "ABC Technologies Pvt Ltd",
+            "customer_name": "Summit Healthcare Pvt Ltd",
+            "currency": "INR",
+            "subtotal": "12400",
+            "tax": "2232.00",
+            "total": "14632.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_002.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-002",
+            "invoice_date": "2026-03-13",
+            "due_date": "2026-04-27",
+            "vendor_name": "ABC Technologies Pvt Ltd",
+            "customer_name": "Urban Edge Solutions",
+            "currency": "INR",
+            "subtotal": "31200",
+            "tax": "5616.00",
+            "total": "36816.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_003.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-003",
+            "invoice_date": "2026-08-05",
+            "due_date": "2026-08-20",
+            "vendor_name": "ABC Technologies Pvt Ltd",
+            "customer_name": "XYZ Financial Services",
+            "currency": "INR",
+            "subtotal": "12900",
+            "tax": "2322.00",
+            "total": "15222.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_004.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "review_required",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-004",
+            "invoice_date": "2026-09-16",
+            "due_date": "2026-10-31",
+            "vendor_name": "ABC Technologies Pvt Ltd",
+            "customer_name": "Urban Edge Solutions",
+            "currency": "INR",
+            "subtotal": "37600",
+            "tax": "6768.00",
+            "total": "44868.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_005.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-005",
+            "invoice_date": "2026-11-29",
+            "due_date": "2027-01-13",
+            "vendor_name": "Pioneer Business Systems",
+            "customer_name": "Greenfield Logistics",
+            "currency": "INR",
+            "subtotal": "23900",
+            "tax": "4302.00",
+            "total": "28202.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_006.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-006",
+            "invoice_date": "2026-10-29",
+            "due_date": "2026-11-28",
+            "vendor_name": "ABC Technologies Pvt Ltd",
+            "customer_name": "Apex Retail India",
+            "currency": "USD",
+            "subtotal": "18400",
+            "tax": "1840.00",
+            "total": "20240.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_007.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-007",
+            "invoice_date": "2026-05-23",
+            "due_date": "2026-06-07",
+            "vendor_name": "Northstar Consulting LLP",
+            "customer_name": "Summit Healthcare Pvt Ltd",
+            "currency": "INR",
+            "subtotal": "5700",
+            "tax": "1026.00",
+            "total": "6726.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_008.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "review_required",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-008",
+            "invoice_date": "2026-07-14",
+            "due_date": "2026-07-29",
+            "vendor_name": "Bluewave Digital Services",
+            "customer_name": "Summit Healthcare Pvt Ltd",
+            "currency": "INR",
+            "subtotal": "42300",
+            "tax": "7614.00",
+            "total": "50414.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_009.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-009",
+            "invoice_date": "2026-01-23",
+            "due_date": "2026-03-09",
+            "vendor_name": "Vertex Office Solutions",
+            "customer_name": "Urban Edge Solutions",
+            "currency": "INR",
+            "subtotal": "48200",
+            "tax": "8676.00",
+            "total": "56876.00"
+        }
+    },
+    {
+        "file_name": "synthetic_invoice_010.pdf",
+        "document_type": "invoice",
+        "expected_processing_status": "passed",
+        "ground_truth": {
+            "invoice_number": "SYN-INV-2026-010",
+            "invoice_date": "2026-07-13",
+            "due_date": "2026-07-28",
+            "vendor_name": "Pioneer Business Systems",
+            "customer_name": "Summit Healthcare Pvt Ltd",
+            "currency": "INR",
+            "subtotal": "30500",
+            "tax": "5490.00",
+            "total": "35990.00"
+        }
+    }
+]

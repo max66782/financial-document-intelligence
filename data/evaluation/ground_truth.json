@@ -1,0 +1,66 @@
+{
+  "documents": [
+    {
+      "file_name": "sample_invoice.pdf",
+      "document_type": "invoice",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "invoice_number": "INV-2026-001",
+        "invoice_date": "2026-12-28",
+        "due_date": "2027-01-15",
+        "vendor_name": "ABC Technologies Pvt Ltd",
+        "customer_name": "XYZ Financial Services",
+        "currency": "INR",
+        "subtotal": "10000.00",
+        "tax": "1800.00",
+        "total": "11800.00"
+      }
+    },
+    {
+      "file_name": "sample_bank_statement.pdf",
+      "document_type": "bank_statement",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "bank_name": "HDFC BANK",
+        "account_holder": "Rahul Sharma",
+        "account_number_masked": "XXXX XXXX 1234",
+        "statement_start_date": "2026-12-01",
+        "statement_end_date": "2026-12-31",
+        "opening_balance": "50000.00",
+        "closing_balance": "62000.00",
+        "transactions": [
+          {
+            "transaction_date": "2026-12-05",
+            "description": "Salary Credit",
+            "debit": null,
+            "credit": "15000.00",
+            "balance": "65000.00"
+          },
+          {
+            "transaction_date": "2026-12-10",
+            "description": "Rent Payment",
+            "debit": "3000.00",
+            "credit": null,
+            "balance": "62000.00"
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "sample_invalid_invoice.pdf",
+      "document_type": "invoice",
+      "expected_processing_status": "review_required",
+      "ground_truth": {
+        "invoice_number": "INV-2026-002",
+        "invoice_date": "2026-12-28",
+        "due_date": "2027-01-15",
+        "vendor_name": "ABC Technologies Pvt Ltd",
+        "customer_name": "XYZ Financial Services",
+        "currency": "INR",
+        "subtotal": "10000.00",
+        "tax": "1800.00",
+        "total": "12500.00"
+      }
+    }
+  ]
+}

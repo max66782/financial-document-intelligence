@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+pymupdf
+ollama
+sqlalchemy
+psycopg[binary]
+python-multipart
+pytest
+httpx
