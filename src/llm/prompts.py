@@ -50,6 +50,7 @@ Invoice text:
 """
 
 
+
 BANK_STATEMENT_EXTRACTION_PROMPT = """
 You are a financial document data extraction system.
 
@@ -58,21 +59,42 @@ Extract structured information from the bank statement below.
 Return ONLY valid JSON.
 Do not include Markdown code fences or explanations.
 
-Rules:
+GENERAL RULES:
 1. Extract only information explicitly present in the document.
 2. Never invent or assume missing values.
 3. Use null for missing optional fields.
 4. Keep monetary amounts as numbers or numeric strings.
 5. Use ISO date format YYYY-MM-DD.
-6. Extract every visible transaction.
-7. Do not confuse opening balance, closing balance,
-   credits, and debits.
-8. Do not calculate or modify financial amounts.
-9. Preserve transaction descriptions accurately.
-10. If a transaction has no debit, use null.
-11. If a transaction has no credit, use null.
-12. Do not create transactions from balance summaries.
-13. Use the following exact JSON structure:
+6. Preserve transaction descriptions accurately.
+7. Do not calculate or modify financial amounts.
+
+BALANCE AND TRANSACTION RULES:
+8. Extract the opening balance ONLY into opening_balance.
+9. Extract the closing balance ONLY into closing_balance.
+10. NEVER include opening balance or closing balance rows
+    in the transactions array.
+11. Do not include summary totals such as total debits
+    or total credits as transactions.
+12. Include only actual financial movements in transactions.
+13. Every transaction must be classified using the document's
+    explicit Debit and Credit columns or labels.
+14. An amount in the Debit column belongs in debit.
+15. An amount in the Credit column belongs in credit.
+16. Never reverse debit and credit based on whether the
+    running balance increases or decreases.
+17. A refund, salary, interest credit, or incoming transfer
+    belongs in credit ONLY when the document identifies it
+    as a credit.
+18. A payment, withdrawal, fee, or outgoing transfer belongs
+    in debit ONLY when the document identifies it as a debit.
+19. If the document does not clearly identify the direction,
+    use null for both debit and credit. Do not guess.
+20. Preserve the running balance exactly as printed.
+21. Do not treat a running balance as a debit or credit.
+22. Extract transactions from every page of the statement.
+23. Do not omit transactions because their descriptions repeat.
+
+OUTPUT STRUCTURE:
 
 {{
     "document_type": "bank_statement",
