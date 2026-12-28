@@ -127,13 +127,88 @@ def _parse_amount(value: str | None) -> Decimal | None:
             f"Invalid transaction amount: {value}"
         ) from exc
 
+def _extract_pipe_delimited_transactions(page_text: str) -> list[dict]:
+    """Extract transactions from pipe-delimited bank statement tables."""
+
+    transactions = []
+    header_found = False
+
+    for line in page_text.splitlines():
+        line = line.strip()
+
+        if not line:
+            continue
+
+        columns = [value.strip() for value in line.split("|")]
+
+        if not header_found:
+            normalized = [value.lower() for value in columns]
+
+            if normalized == [
+                "transaction date",
+                "description",
+                "debit",
+                "credit",
+                "balance",
+            ]:
+                header_found = True
+
+            continue
+
+        if len(columns) != 5:
+            continue
+
+        date_text, description, debit_text, credit_text, balance_text = columns
+
+        try:
+            transaction_date = datetime.strptime(
+                date_text, "%d-%m-%Y"
+            ).date()
+        except ValueError:
+            continue
+
+        debit = _parse_amount(debit_text)
+        credit = _parse_amount(credit_text)
+        balance = _parse_amount(balance_text)
+
+        if not description:
+            raise ValueError("Transaction description is missing.")
+
+        if debit is None and credit is None:
+            raise ValueError(
+                f"Transaction has no debit or credit amount: {description}"
+            )
+
+        if debit is not None and credit is not None:
+            raise ValueError(
+                f"Transaction has both debit and credit amounts: {description}"
+            )
+
+        if balance is None:
+            raise ValueError(
+                f"Transaction has no running balance: {description}"
+            )
+
+        transactions.append({
+            "transaction_date": transaction_date,
+            "description": description,
+            "debit": debit,
+            "credit": credit,
+            "balance": balance,
+        })
+
+    return transactions
+
 
 def extract_bank_transactions_from_pdf(
     file_path: str,
 ) -> list[dict]:
     """
-    Extract transactions from a digital bank statement
-    with a compatible five-column table layout.
+    Extract transactions from compatible digital bank statements.
+
+    Supports:
+    1. Coordinate-based five-column tables.
+    2. Pipe-delimited five-column tables.
 
     Opening and closing balance rows are excluded.
     """
@@ -151,8 +226,17 @@ def extract_bank_transactions_from_pdf(
 
             for page in document:
                 words = page.get_text("words")
+                page_transaction_start = len(transactions)
 
-                header_y, boundaries = _find_table_columns(words)
+                try:
+                    header_y, boundaries = _find_table_columns(words)
+
+                except ValueError:
+                    page_transactions = _extract_pipe_delimited_transactions(
+                        page.get_text("text")
+                    )
+                    transactions.extend(page_transactions)
+                    continue
 
                 rows = {}
 
@@ -234,6 +318,13 @@ def extract_bank_transactions_from_pdf(
                             "balance": balance,
                         }
                     )
+
+                # Fallback only after coordinate parsing finishes.
+                if len(transactions) == page_transaction_start:
+                    page_transactions = _extract_pipe_delimited_transactions(
+                        page.get_text("text")
+                    )
+                    transactions.extend(page_transactions)
 
         if not transactions:
             raise ValueError(

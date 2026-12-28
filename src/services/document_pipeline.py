@@ -1,7 +1,15 @@
 
 from pathlib import Path
 
-from src.extraction.pdf_extractor import extract_text_from_pdf
+from app.schemas.documents import (
+    BankStatementSchema,
+    BankTransaction,
+)
+
+from src.extraction.pdf_extractor import (
+    extract_text_from_pdf,
+    extract_bank_transactions_from_pdf,
+)
 from src.extraction.document_router import detect_document_type
 from src.llm.extraction_service import extract_document
 from src.validation.validation_service import validate_business_rules
@@ -20,22 +28,49 @@ def extract_and_validate_document(file_path: str) -> dict:
     if path.suffix.lower() != ".pdf":
         raise ValueError("Only PDF files are supported.")
 
-    # Step 1: Extract text
+    # Step 1: Extract PDF text
     document_text = extract_text_from_pdf(str(path))
 
     # Step 2: Detect document type
     document_type = detect_document_type(document_text)
 
-    # Step 3: Extract structured information
+    # Step 3: Extract structured information using the LLM
     document = extract_document(
         document_text,
         document_type,
     )
 
-    # Step 4: Apply deterministic business rules
-    validation_errors = validate_business_rules(document)
+    extraction_errors = []
 
-    # Step 5: Determine processing status
+    # Step 4: Replace LLM transactions with deterministic extraction
+    if isinstance(document, BankStatementSchema):
+        try:
+            transactions = extract_bank_transactions_from_pdf(
+                str(path)
+            )
+
+            validated_transactions = [
+                BankTransaction.model_validate(transaction)
+                for transaction in transactions
+            ]
+
+            document = document.model_copy(
+                update={"transactions": validated_transactions}
+            )
+
+        except ValueError as exc:
+            extraction_errors.append(
+                f"Deterministic transaction extraction failed. "
+                f"LLM transactions require manual verification: {exc}"
+            )
+
+    # Step 5: Apply deterministic business rules
+    validation_errors = (
+        extraction_errors
+        + validate_business_rules(document)
+    )
+
+    # Step 6: Determine processing status
     status = (
         "passed"
         if not validation_errors
