@@ -1,0 +1,41 @@
+
+services:
+  db:
+    image: postgres:15
+    container_name: financial-docs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: financial_docs_db
+      POSTGRES_USER: fintech
+      POSTGRES_PASSWORD: fintech_dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fintech -d financial_docs_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: financial-docs-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://fintech:fintech_dev_password@db:5432/financial_docs_db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python -m src.database.init_db &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - uploaded_documents:/app/data/raw
+
+volumes:
+  postgres_data:
+  uploaded_documents:
