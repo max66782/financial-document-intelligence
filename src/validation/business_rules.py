@@ -1,7 +1,7 @@
 
 from decimal import Decimal
 
-from app.schemas.documents import InvoiceSchema
+from app.schemas.documents import InvoiceSchema, BankStatementSchema
 
 
 def validate_invoice_totals(
@@ -9,10 +9,12 @@ def validate_invoice_totals(
     tolerance: Decimal = Decimal("0.01"),
 ) -> list[str]:
     """
-    Check whether subtotal + tax matches invoice total.
+    Validate invoice totals and line-item arithmetic.
 
-    Returns a list of validation errors.
-    An empty list means the check passed.
+    Checks:
+    1. Subtotal + tax = invoice total.
+    2. Quantity * unit price = line-item amount.
+    3. Sum of line-item amounts = invoice subtotal.
     """
 
     errors = []
@@ -24,7 +26,6 @@ def validate_invoice_totals(
         return errors
 
     expected_total = invoice.subtotal + invoice.tax
-
     difference = abs(expected_total - invoice.total)
 
     if difference > tolerance:
@@ -33,10 +34,45 @@ def validate_invoice_totals(
             f"but received {invoice.total}."
         )
 
+    # Metadata-only invoices have no line items to reconcile.
+    if not invoice.line_items:
+        return errors
+
+    line_items_total = Decimal("0")
+
+    for index, item in enumerate(invoice.line_items, start=1):
+        if (
+            item.quantity is None
+            or item.unit_price is None
+            or item.amount is None
+        ):
+            errors.append(
+                f"Line item {index} has missing financial values."
+            )
+            continue
+
+        expected_amount = item.quantity * item.unit_price
+        item_difference = abs(expected_amount - item.amount)
+
+        if item_difference > tolerance:
+            errors.append(
+                f"Line item amount mismatch at row {index}: "
+                f"expected {expected_amount}, "
+                f"but received {item.amount}."
+            )
+
+        line_items_total += item.amount
+
+    subtotal_difference = abs(line_items_total - invoice.subtotal)
+
+    if subtotal_difference > tolerance:
+        errors.append(
+            f"Line items subtotal mismatch: expected "
+            f"{invoice.subtotal}, but line items sum to "
+            f"{line_items_total}."
+        )
+
     return errors
-
-
-from app.schemas.documents import BankStatementSchema
 
 
 def validate_bank_statement_balance(

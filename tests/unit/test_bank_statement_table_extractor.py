@@ -7,16 +7,13 @@ from src.extraction.pdf_extractor import (
 )
 
 
-PDF_PATH = Path(
-    "data/evaluation/real_world/bank_statements/sample-bank-statement.pdf"
-)
+PDF_PATH = Path("tests/fixtures/sample_bank_statement.pdf")
 
 
 def test_extract_bank_statement_transactions():
     transactions = extract_bank_transactions_from_pdf(str(PDF_PATH))
 
-    assert len(transactions) == 32
-    
+    assert len(transactions) == 2
 
     total_debits = sum(
         (item["debit"] or Decimal("0") for item in transactions),
@@ -28,12 +25,13 @@ def test_extract_bank_statement_transactions():
         Decimal("0"),
     )
 
-    assert total_debits == Decimal("69405.65")
-    assert total_credits == Decimal("67911.48")
+    assert total_debits == Decimal("3000.00")
+    assert total_credits == Decimal("15000.00")
 
-    assert transactions[0]["description"] == "Salary - Example Traders (fictional)"
-    assert transactions[0]["credit"] == Decimal("62500.00")
+    assert transactions[0]["description"] == "Salary Credit"
+    assert transactions[0]["credit"] == Decimal("15000.00")
+    assert transactions[0]["balance"] == Decimal("65000.00")
 
-    assert transactions[-1]["description"] == "SMS alerts charge"
-    assert transactions[-1]["debit"] == Decimal("15.00")
-    assert transactions[-1]["balance"] == Decimal("46736.38")
+    assert transactions[1]["description"] == "Rent Payment"
+    assert transactions[1]["debit"] == Decimal("3000.00")
+    assert transactions[1]["balance"] == Decimal("62000.00")

@@ -4,11 +4,16 @@ from pathlib import Path
 from app.schemas.documents import (
     BankStatementSchema,
     BankTransaction,
+    InvoiceSchema,
+    InvoiceLineItem,
 )
 
 from src.extraction.pdf_extractor import (
     extract_text_from_pdf,
     extract_bank_transactions_from_pdf,
+    extract_invoice_line_items_from_pdf,
+    has_invoice_line_item_table,
+    has_invoice_table_indicators,
 )
 from src.extraction.document_router import detect_document_type
 from src.llm.extraction_service import extract_document
@@ -28,13 +33,9 @@ def extract_and_validate_document(file_path: str) -> dict:
     if path.suffix.lower() != ".pdf":
         raise ValueError("Only PDF files are supported.")
 
-    # Step 1: Extract PDF text
     document_text = extract_text_from_pdf(str(path))
-
-    # Step 2: Detect document type
     document_type = detect_document_type(document_text)
 
-    # Step 3: Extract structured information using the LLM
     document = extract_document(
         document_text,
         document_type,
@@ -42,7 +43,7 @@ def extract_and_validate_document(file_path: str) -> dict:
 
     extraction_errors = []
 
-    # Step 4: Replace LLM transactions with deterministic extraction
+    # Deterministic bank transaction extraction
     if isinstance(document, BankStatementSchema):
         try:
             transactions = extract_bank_transactions_from_pdf(
@@ -60,17 +61,61 @@ def extract_and_validate_document(file_path: str) -> dict:
 
         except ValueError as exc:
             extraction_errors.append(
-                f"Deterministic transaction extraction failed. "
-                f"LLM transactions require manual verification: {exc}"
+                "Deterministic transaction extraction failed. "
+                f"Manual verification required: {exc}"
             )
 
-    # Step 5: Apply deterministic business rules
+    # Deterministic invoice line-item extraction
+    elif isinstance(document, InvoiceSchema):
+        try:
+            has_supported_table = has_invoice_line_item_table(
+                str(path)
+            )
+
+            has_table_indicators = has_invoice_table_indicators(
+                str(path)
+            )
+
+            if has_supported_table:
+                line_items = extract_invoice_line_items_from_pdf(
+                    str(path)
+                )
+
+                validated_line_items = [
+                    InvoiceLineItem.model_validate(item)
+                    for item in line_items
+                ]
+
+                document = document.model_copy(
+                    update={"line_items": validated_line_items}
+                )
+
+            elif has_table_indicators:
+                extraction_errors.append(
+                    "Invoice contains a line-item table in an "
+                    "unsupported layout. Manual verification required."
+                )
+
+                document = document.model_copy(
+                    update={"line_items": []}
+                )
+
+            else:
+                document = document.model_copy(
+                    update={"line_items": []}
+                )
+
+        except ValueError as exc:
+            extraction_errors.append(
+                "Deterministic invoice line-item extraction failed. "
+                f"Manual verification required: {exc}"
+            )
+
     validation_errors = (
         extraction_errors
         + validate_business_rules(document)
     )
 
-    # Step 6: Determine processing status
     status = (
         "passed"
         if not validation_errors

@@ -1,0 +1,185 @@
+
+{
+  "documents": [
+    {
+      "file_name": "filedone-sample-invoice.pdf",
+      "document_type": "invoice",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "document_type": "invoice",
+        "invoice_number": "INV-2026-0142",
+        "invoice_date": "2026-09-18",
+        "due_date": "2026-10-18",
+        "vendor_name": "Larkfield Stationers",
+        "customer_name": "Example Traders (fictional)",
+        "currency": "INR",
+        "subtotal": "14702.00",
+        "tax": "2646.36",
+        "total": "17348.36",
+        "line_items": [
+          {
+            "description": "A4 copier paper, 75 gsm, ream of 500",
+            "quantity": "20",
+            "unit_price": "285.00",
+            "amount": "5700.00"
+          },
+          {
+            "description": "Ballpoint pens, blue, box of 50",
+            "quantity": "4",
+            "unit_price": "420.00",
+            "amount": "1680.00"
+          },
+          {
+            "description": "Lever-arch files, A4, pack of 10",
+            "quantity": "3",
+            "unit_price": "899.00",
+            "amount": "2697.00"
+          },
+          {
+            "description": "Whiteboard markers, assorted, pack of 4",
+            "quantity": "6",
+            "unit_price": "160.00",
+            "amount": "960.00"
+          },
+          {
+            "description": "Desk organiser, mesh, black",
+            "quantity": "5",
+            "unit_price": "349.00",
+            "amount": "1745.00"
+          },
+          {
+            "description": "Sticky notes, 76 x 76 mm, pack of 12",
+            "quantity": "8",
+            "unit_price": "240.00",
+            "amount": "1920.00"
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "pdfplumber-sample-invoice.pdf",
+      "document_type": "invoice",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "document_type": "invoice",
+        "invoice_number": "INV-2026-0417",
+        "invoice_date": "2026-10-03",
+        "due_date": "2026-11-02",
+        "vendor_name": "Hollow Pine Supply Co.",
+        "customer_name": "Larkspur Robotics GmbH",
+        "currency": "USD",
+        "subtotal": "1035.40",
+        "tax": "82.83",
+        "total": "1118.23",
+        "line_items": [
+          {
+            "description": "Stainless hex bolts M8 x 40 (box of 100)",
+            "quantity": "12",
+            "unit_price": "18.40",
+            "amount": "220.80"
+          },
+          {
+            "description": "Aluminium extrusion 2020, 1 m",
+            "quantity": "40",
+            "unit_price": "6.95",
+            "amount": "278.00"
+          },
+          {
+            "description": "Linear bearing LM8UU",
+            "quantity": "64",
+            "unit_price": "1.85",
+            "amount": "118.40"
+          },
+          {
+            "description": "Timing belt GT2, 6 mm (5 m roll)",
+            "quantity": "6",
+            "unit_price": "11.20",
+            "amount": "67.20"
+          },
+          {
+            "description": "Stepper motor NEMA 17, 1.5 A",
+            "quantity": "8",
+            "unit_price": "14.75",
+            "amount": "118.00"
+          },
+          {
+            "description": "Cable chain 10 x 20 mm, 1 m",
+            "quantity": "5",
+            "unit_price": "7.60",
+            "amount": "38.00"
+          },
+          {
+            "description": "Assembly and bench testing (hours)",
+            "quantity": "3",
+            "unit_price": "65.00",
+            "amount": "195.00"
+          }
+        ]
+      }
+    },
+    {
+      "file_name": "sample-invoice-multi-page.pdf",
+      "document_type": "invoice",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "document_type": "invoice",
+        "invoice_number": "INV-2026-0043",
+        "invoice_date": "2026-01-15",
+        "due_date": "2026-02-14",
+        "vendor_name": "Northwind Components Ltd.",
+        "customer_name": "Contoso Robotics Inc.",
+        "currency": "USD",
+        "subtotal": "72878.19",
+        "tax": "6012.45",
+        "total": "78890.64",
+        "line_items": [
+          {"description": "Devolved hybrid instruction set", "quantity": "2", "unit_price": "175.86", "amount": "351.72"},
+          {"description": "Self-enabling scalable portal", "quantity": "5", "unit_price": "292.43", "amount": "1462.15"},
+          {"description": "Profit-focused zero-defect collaboration", "quantity": "11", "unit_price": "79.39", "amount": "873.29"},
+          {"description": "Face-to-face bi-directional forecast", "quantity": "12", "unit_price": "413.48", "amount": "4961.76"},
+          {"description": "Team-oriented encompassing product", "quantity": "9", "unit_price": "449.40", "amount": "4044.60"},
+          {"description": "Reactive bottom-line concept", "quantity": "1", "unit_price": "418.61", "amount": "418.61"},
+          {"description": "Vision-oriented client-driven frame", "quantity": "6", "unit_price": "436.09", "amount": "2616.54"},
+          {"description": "Open-architected regional approach", "quantity": "3", "unit_price": "270.80", "amount": "812.40"},
+          {"description": "Polarized intangible moderator", "quantity": "1", "unit_price": "88.12", "amount": "88.12"},
+          {"description": "Fully-configurable static interface", "quantity": "9", "unit_price": "246.87", "amount": "2221.83"},
+          {"description": "Future-proofed attitude-oriented open system", "quantity": "3", "unit_price": "477.70", "amount": "1433.10"},
+          {"description": "Fundamental transitional website", "quantity": "12", "unit_price": "254.07", "amount": "3048.84"},
+          {"description": "Configurable encompassing circuit", "quantity": "6", "unit_price": "470.94", "amount": "2825.64"},
+          {"description": "Mandatory interactive matrices", "quantity": "7", "unit_price": "344.41", "amount": "2410.87"},
+          {"description": "User-friendly next generation portal", "quantity": "4", "unit_price": "237.25", "amount": "949.00"},
+          {"description": "Up-sized global intranet", "quantity": "9", "unit_price": "399.81", "amount": "3598.29"},
+          {"description": "Team-oriented value-added definition", "quantity": "8", "unit_price": "170.97", "amount": "1367.76"},
+          {"description": "Digitized high-level circuit", "quantity": "11", "unit_price": "109.58", "amount": "1205.38"},
+          {"description": "Customizable encompassing hierarchy", "quantity": "10", "unit_price": "131.63", "amount": "1316.30"},
+          {"description": "Reactive demand-driven intranet", "quantity": "5", "unit_price": "459.70", "amount": "2298.50"},
+          {"description": "Re-contextualized 6thgeneration open system", "quantity": "9", "unit_price": "245.50", "amount": "2209.50"},
+          {"description": "Face-to-face fresh-thinking flexibility", "quantity": "12", "unit_price": "102.92", "amount": "1235.04"},
+          {"description": "Organic cohesive function", "quantity": "11", "unit_price": "300.67", "amount": "3307.37"},
+          {"description": "Open-architected bandwidth-monitored success", "quantity": "12", "unit_price": "8.01", "amount": "96.12"},
+          {"description": "Vision-oriented impactful middleware", "quantity": "1", "unit_price": "277.42", "amount": "277.42"},
+          {"description": "Front-line explicit analyzer", "quantity": "10", "unit_price": "111.87", "amount": "1118.70"},
+          {"description": "Cross-group multi-state implementation", "quantity": "3", "unit_price": "410.48", "amount": "1231.44"},
+          {"description": "Ergonomic tertiary knowledge user", "quantity": "1", "unit_price": "205.31", "amount": "205.31"},
+          {"description": "Adaptive grid-enabled success", "quantity": "6", "unit_price": "175.46", "amount": "1052.76"},
+          {"description": "Synergistic well-modulated moderator", "quantity": "2", "unit_price": "58.85", "amount": "117.70"},
+          {"description": "Synergistic well-modulated moderator", "quantity": "1", "unit_price": "351.21", "amount": "351.21"},
+          {"description": "Quality-focused bottom-line adapter", "quantity": "5", "unit_price": "64.83", "amount": "324.15"},
+          {"description": "Multi-lateral full-range framework", "quantity": "9", "unit_price": "333.15", "amount": "2998.35"},
+          {"description": "User-centric responsive open system", "quantity": "4", "unit_price": "76.08", "amount": "304.32"},
+          {"description": "Polarized modular migration", "quantity": "6", "unit_price": "450.71", "amount": "2704.26"},
+          {"description": "Inverse attitude-oriented strategy", "quantity": "6", "unit_price": "236.65", "amount": "1419.90"},
+          {"description": "Focused human-resource artificial intelligence", "quantity": "9", "unit_price": "368.60", "amount": "3317.40"},
+          {"description": "Fundamental exuding definition", "quantity": "7", "unit_price": "414.52", "amount": "2901.64"},
+          {"description": "Devolved bottom-line standardization", "quantity": "4", "unit_price": "48.48", "amount": "193.92"},
+          {"description": "Synergized transitional capacity", "quantity": "1", "unit_price": "217.16", "amount": "217.16"},
+          {"description": "Integrated tertiary emulation", "quantity": "10", "unit_price": "375.78", "amount": "3757.80"},
+          {"description": "Persevering neutral structure", "quantity": "6", "unit_price": "72.46", "amount": "434.76"},
+          {"description": "Total 24/7 utilization", "quantity": "5", "unit_price": "292.49", "amount": "1462.45"},
+          {"description": "User-centric stable moderator", "quantity": "12", "unit_price": "269.58", "amount": "3234.96"},
+          {"description": "Adaptive grid-enabled success", "quantity": "5", "unit_price": "19.97", "amount": "99.85"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+
+{
+  "documents": [
+    {
+      "file_name": "sample-bank-statement.pdf",
+      "document_type": "bank_statement",
+      "expected_processing_status": "passed",
+      "ground_truth": {
+        "document_type": "bank_statement",
+        "bank_name": "Specimen Bank",
+        "account_holder": "Sam Specimen",
+        "statement_start_date": "2026-08-01",
+        "statement_end_date": "2026-08-31",
+        "opening_balance": "48230.55",
+        "closing_balance": "46736.38",
+        "transactions": [
+          {
+            "transaction_date": "2026-08-01",
+            "description": "Salary - Example Traders (fictional)",
+            "debit": null,
+            "credit": "62500.00",
+            "balance": "110730.55"
+          },
+          {
+            "transaction_date": "2026-08-01",
+            "description": "Rent - standing order",
+            "debit": "18500.00",
+            "credit": null,
+            "balance": "92230.55"
+          },
+          {
+            "transaction_date": "2026-08-02",
+            "description": "UPI - Corner Cafe",
+            "debit": "245.00",
+            "credit": null,
+            "balance": "91985.55"
+          },
+          {
+            "transaction_date": "2026-08-03",
+            "description": "Electricity bill - Sampleton Power",
+            "debit": "1872.40",
+            "credit": null,
+            "balance": "90113.15"
+          },
+          {
+            "transaction_date": "2026-08-04",
+            "description": "UPI - Fresh Greens Market",
+            "debit": "1134.50",
+            "credit": null,
+            "balance": "88978.65"
+          },
+          {
+            "transaction_date": "2026-08-05",
+            "description": "ATM withdrawal - Specimen Bank",
+            "debit": "3000.00",
+            "credit": null,
+            "balance": "85978.65"
+          },
+          {
+            "transaction_date": "2026-08-06",
+            "description": "Mobile recharge",
+            "debit": "399.00",
+            "credit": null,
+            "balance": "85579.65"
+          },
+          {
+            "transaction_date": "2026-08-07",
+            "description": "UPI - Book Nook",
+            "debit": "680.00",
+            "credit": null,
+            "balance": "84899.65"
+          },
+          {
+            "transaction_date": "2026-08-08",
+            "description": "Refund - Online Store Example",
+            "debit": null,
+            "credit": "1299.00",
+            "balance": "86198.65"
+          },
+          {
+            "transaction_date": "2026-08-09",
+            "description": "Fuel - Highway Pumps",
+            "debit": "2400.00",
+            "credit": null,
+            "balance": "83798.65"
+          },
+          {
+            "transaction_date": "2026-08-10",
+            "description": "SIP - Specimen Mutual Fund",
+            "debit": "5000.00",
+            "credit": null,
+            "balance": "78798.65"
+          },
+          {
+            "transaction_date": "2026-08-11",
+            "description": "UPI - Corner Cafe",
+            "debit": "310.00",
+            "credit": null,
+            "balance": "78488.65"
+          },
+          {
+            "transaction_date": "2026-08-12",
+            "description": "Insurance premium - Example Assurance",
+            "debit": "2150.00",
+            "credit": null,
+            "balance": "76338.65"
+          },
+          {
+            "transaction_date": "2026-08-13",
+            "description": "UPI - Fresh Greens Market",
+            "debit": "968.20",
+            "credit": null,
+            "balance": "75370.45"
+          },
+          {
+            "transaction_date": "2026-08-14",
+            "description": "Transfer from Alex Example",
+            "debit": null,
+            "credit": "4000.00",
+            "balance": "79370.45"
+          },
+          {
+            "transaction_date": "2026-08-15",
+            "description": "Internet - Sampleton Fibre",
+            "debit": "799.00",
+            "credit": null,
+            "balance": "78571.45"
+          },
+          {
+            "transaction_date": "2026-08-16",
+            "description": "UPI - Pharmacy Example",
+            "debit": "452.75",
+            "credit": null,
+            "balance": "78118.70"
+          },
+          {
+            "transaction_date": "2026-08-17",
+            "description": "Dinner - Spice Route",
+            "debit": "1860.00",
+            "credit": null,
+            "balance": "76258.70"
+          },
+          {
+            "transaction_date": "2026-08-18",
+            "description": "UPI - Corner Cafe",
+            "debit": "190.00",
+            "credit": null,
+            "balance": "76068.70"
+          },
+          {
+            "transaction_date": "2026-08-19",
+            "description": "Water bill - Sampleton Municipal",
+            "debit": "415.00",
+            "credit": null,
+            "balance": "75653.70"
+          },
+          {
+            "transaction_date": "2026-08-20",
+            "description": "ATM withdrawal - Specimen Bank",
+            "debit": "2000.00",
+            "credit": null,
+            "balance": "73653.70"
+          },
+          {
+            "transaction_date": "2026-08-21",
+            "description": "Gym membership - Fit Example",
+            "debit": "1500.00",
+            "credit": null,
+            "balance": "72153.70"
+          },
+          {
+            "transaction_date": "2026-08-22",
+            "description": "UPI - Fresh Greens Market",
+            "debit": "1412.30",
+            "credit": null,
+            "balance": "70741.40"
+          },
+          {
+            "transaction_date": "2026-08-23",
+            "description": "Interest credit",
+            "debit": null,
+            "credit": "112.48",
+            "balance": "70853.88"
+          },
+          {
+            "transaction_date": "2026-08-24",
+            "description": "Cinema - Example Screens",
+            "debit": "640.00",
+            "credit": null,
+            "balance": "70213.88"
+          },
+          {
+            "transaction_date": "2026-08-25",
+            "description": "Fuel - Highway Pumps",
+            "debit": "2100.00",
+            "credit": null,
+            "balance": "68113.88"
+          },
+          {
+            "transaction_date": "2026-08-26",
+            "description": "UPI - Book Nook",
+            "debit": "325.00",
+            "credit": null,
+            "balance": "67788.88"
+          },
+          {
+            "transaction_date": "2026-08-27",
+            "description": "Credit card payment - Specimen Bank",
+            "debit": "9874.60",
+            "credit": null,
+            "balance": "57914.28"
+          },
+          {
+            "transaction_date": "2026-08-28",
+            "description": "UPI - Corner Cafe",
+            "debit": "275.00",
+            "credit": null,
+            "balance": "57639.28"
+          },
+          {
+            "transaction_date": "2026-08-29",
+            "description": "Transfer to savings",
+            "debit": "10000.00",
+            "credit": null,
+            "balance": "47639.28"
+          },
+          {
+            "transaction_date": "2026-08-30",
+            "description": "UPI - Fresh Greens Market",
+            "debit": "887.90",
+            "credit": null,
+            "balance": "46751.38"
+          },
+          {
+            "transaction_date": "2026-08-31",
+            "description": "SMS alerts charge",
+            "debit": "15.00",
+            "credit": null,
+            "balance": "46736.38"
+          }
+        ]
+      }
+    }
+  ]
+}
